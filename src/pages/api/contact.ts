@@ -16,8 +16,8 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), { status: 400 });
   }
 
-  await resend.emails.send({
-    from: 'Website <onboarding@resend.dev>',
+  const { error } = await resend.emails.send({
+    from: 'Website <website@fravallec.com>',
     to: 'francesco@fravallec.com',
     replyTo: email,
     subject: `New enquiry from ${name}${subject ? ` — ${subject}` : ''}`,
@@ -30,6 +30,11 @@ export const POST: APIRoute = async ({ request }) => {
       <p>${message.replace(/\n/g, '<br>')}</p>
     `,
   });
+
+  if (error) {
+    console.error('Resend error:', error);
+    return new Response(JSON.stringify({ error: 'Email could not be sent' }), { status: 500 });
+  }
 
   return new Response(JSON.stringify({ success: true }), { status: 200 });
 };
