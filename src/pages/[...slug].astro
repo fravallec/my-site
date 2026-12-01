@@ -6,12 +6,16 @@ import StoryblokComponent from '@storyblok/astro/StoryblokComponent.astro';
 const storyblokApi = useStoryblokApi();
 const slug = Astro.params.slug ?? 'home';
 
-const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
-  version: import.meta.env.DEV ? 'draft' : 'published',
-});
-
-const story = data.story;
-const content = story.content;
+let story, content;
+try {
+  const { data } = await storyblokApi.get(`cdn/stories/${slug}`, {
+    version: 'draft',
+  });
+  story = data.story;
+  content = story.content;
+} catch (e) {
+  return Astro.redirect('/404', 404);
+}
 
 const seoMap: Record<string, { title: string; description: string }> = {
   'services/technical-seo': {
