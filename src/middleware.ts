@@ -39,9 +39,26 @@ const gone = () =>
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex' },
   });
 
+// fravallec.com: old homepage "My Services" links to pages that were never built
+// (lowercase keys, paths without trailing slash).
+const SITE_REDIRECTS: Record<string, string> = {
+  '/services/migrations': '/services/seo-migration',
+  '/services/technical-audits': '/services/technical-seo',
+  '/services/llms': '/services/geo-ai-seo',
+  '/services/indexation': '/services/technical-seo',
+  '/services/rendering': '/services/javascript-seo',
+  '/services/ecommerce-seo': '/industries/ecommerce',
+  '/services/cro': '/about',
+};
+
 export const onRequest = defineMiddleware((context, next) => {
   const host = context.url.hostname.toLowerCase();
-  if (!OLD_HOSTS.has(host)) return next();
+  if (!OLD_HOSTS.has(host)) {
+    const sitePath = context.url.pathname.toLowerCase().replace(/\/+$/, '');
+    const siteTarget = SITE_REDIRECTS[sitePath];
+    if (siteTarget) return Response.redirect(new URL(siteTarget, context.url).toString(), 301);
+    return next();
+  }
 
   const raw = context.url.pathname.toLowerCase();
   const withSlash = raw.endsWith('/') ? raw : `${raw}/`;
