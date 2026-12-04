@@ -1,0 +1,176 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout
+  title="Privacy Policy | Fravallec"
+  description="Privacy policy for fravallec.com — how I collect, use and protect your personal data."
+  robots="noindex, follow"
+>
+  <section class="policy-hero">
+    <div class="policy-hero__container">
+      <span class="policy-hero__label">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: 4 December 2026</p>
+    </div>
+  </section>
+
+  <section class="policy-body">
+    <div class="policy-body__container">
+
+      <h2>Who I am</h2>
+      <p>This website is operated by Francesco Vallecoccia, trading as Frank Digital Limited, a company registered in England and Wales (Company No. 13708667). When I say "I", "me" or "my" in this policy, I mean Francesco Vallecoccia / Frank Digital Limited.</p>
+      <p>You can contact me at: <a href="mailto:francesco@frank-digital.com">francesco@frank-digital.com</a></p>
+
+      <h2>What data I collect and why</h2>
+
+      <h3>Contact form</h3>
+      <p>When you submit the contact form I collect your name, email address, company or website URL, and the message you send. I use this to respond to your enquiry. I do not add you to a mailing list or share this data with third parties.</p>
+
+      <h3>Analytics</h3>
+      <p>I use Google Analytics 4 to understand how visitors use this site (pages visited, time on site, general location, device type). GA4 uses cookies and collects anonymised data. No personally identifiable information is passed to Google Analytics. You can opt out using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.</p>
+
+      <h3>Cookies</h3>
+      <p>This site uses the following cookies:</p>
+      <table>
+        <thead>
+          <tr><th>Cookie</th><th>Provider</th><th>Purpose</th><th>Duration</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>_ga</td><td>Google Analytics</td><td>Distinguishes users</td><td>2 years</td></tr>
+          <tr><td>_ga_*</td><td>Google Analytics</td><td>Maintains session state</td><td>2 years</td></tr>
+        </tbody>
+      </table>
+      <p>No consent banner is shown because I do not use advertising or tracking cookies beyond basic analytics.</p>
+
+      <h3>Server logs</h3>
+      <p>Like most websites, the server (Vercel) automatically logs your IP address, browser type, referring URL, and pages visited. These logs are retained for up to 30 days for security and debugging purposes.</p>
+
+      <h2>Legal basis for processing</h2>
+      <p>Under UK GDPR, I process your data on the following bases:</p>
+      <ul>
+        <li><strong>Legitimate interests</strong> — analytics and server logs, to understand site performance and maintain security.</li>
+        <li><strong>Contract / pre-contract steps</strong> — responding to contact form submissions.</li>
+      </ul>
+
+      <h2>How long I keep your data</h2>
+      <p>Contact form submissions are retained for up to 2 years, after which they are deleted. Analytics data is retained in accordance with Google's standard retention settings (up to 14 months by default).</p>
+
+      <h2>Your rights</h2>
+      <p>Under UK GDPR you have the right to access, correct, delete or restrict processing of your personal data, and to object to processing based on legitimate interests. To exercise any of these rights, email <a href="mailto:francesco@frank-digital.com">francesco@frank-digital.com</a>. You also have the right to lodge a complaint with the <a href="https://ico.org.uk" target="_blank" rel="noopener noreferrer">Information Commissioner's Office (ICO)</a>.</p>
+
+      <h2>Third-party services</h2>
+      <p>This site uses the following third-party services, each with their own privacy policy:</p>
+      <ul>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Analytics</a></li>
+        <li><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel</a> (hosting)</li>
+      </ul>
+
+      <h2>Changes to this policy</h2>
+      <p>I may update this policy from time to time. The "last updated" date at the top of this page will reflect any changes. Continued use of the site after changes are posted constitutes acceptance of the revised policy.</p>
+
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .policy-hero {
+    background: rgb(37,49,64);
+    padding: 64px 20px 48px;
+  }
+  .policy-hero__container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .policy-hero__label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 16px;
+  }
+  .policy-hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .policy-hero p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .policy-body {
+    padding: 64px 20px 80px;
+    background: #fff;
+  }
+  .policy-body__container {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .policy-body__container h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: rgb(37,49,64);
+    margin: 48px 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .policy-body__container h2:first-child { margin-top: 0; }
+  .policy-body__container h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: rgb(37,49,64);
+    margin: 28px 0 8px;
+  }
+  .policy-body__container p {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .policy-body__container ul {
+    margin: 0 0 16px 20px;
+  }
+  .policy-body__container ul li {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+  .policy-body__container a {
+    color: rgb(37,49,64);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .policy-body__container a:hover { opacity: 0.7; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px;
+    font-size: 0.875rem;
+  }
+  th {
+    background: rgb(37,49,64);
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(37,49,64,0.1);
+    color: #444;
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #f7f8f9; }
+
+  @media (max-width: 600px) {
+    .policy-hero h1 { font-size: 1.8rem; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
