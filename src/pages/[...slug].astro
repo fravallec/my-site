@@ -52,7 +52,197 @@ const pageSeo = seoMap[slug];
 const rawTitle = content.seo_title || content.meta_title || pageSeo?.title || story.name;
 const pageTitle = rawTitle ? `${rawTitle.includes('| Fravallec') ? rawTitle : rawTitle + ' | Fravallec'}` : 'Technical SEO Consultant London | Fravallec';
 const pageDescription = content.seo_description || content.meta_description || pageSeo?.description || '';
+
+// Service schema data
+interface ServiceOffer {
+  name: string;
+  description: string;
+  position: number;
+}
+interface ServiceSchemaData {
+  name: string;
+  description: string;
+  offers: ServiceOffer[];
+}
+const serviceSchemaMap: Record<string, ServiceSchemaData> = {
+  'services/technical-seo': {
+    name: 'Technical SEO Consultant',
+    description: 'Freelance technical SEO consultant in London. I audit and fix crawlability, structured data, page speed and indexing issues.',
+    offers: [
+      { name: 'Technical SEO Audit', description: 'A comprehensive audit of your site\'s technical health, covering crawlability, indexing, structured data, page speed and Core Web Vitals. You receive a prioritised list of fixes, not a generic report.', position: 1 },
+      { name: 'Crawlability & Indexing Analysis', description: 'If important pages are missing from Google, I identify which URLs should be indexed, group them by template type, and establish why they are being excluded or ignored.', position: 2 },
+      { name: 'JavaScript & Rendering Audit', description: 'For sites that rely on JavaScript to render content, I check what is available in the initial HTML versus what appears after rendering, and identify what search engines cannot see.', position: 3 },
+      { name: 'Core Web Vitals & Page Speed', description: 'I investigate performance issues at template level so your developers know where a change will have the greatest reach, rather than optimising individual pages in isolation.', position: 4 },
+      { name: 'Structured Data & Schema Markup', description: 'I implement and audit JSON-LD structured data to help search engines understand your content and qualify pages for rich results.', position: 5 },
+    ],
+  },
+  'services/geo-ai-seo': {
+    name: 'GEO / AI SEO Consultant',
+    description: 'I help brands appear in AI Overviews, ChatGPT and Gemini citations — not just traditional search.',
+    offers: [
+      { name: 'AI Overview Optimisation', description: 'I analyse which of your pages appear in Google AI Overviews and identify the content signals, structure and authority factors that drive inclusion.', position: 1 },
+      { name: 'Entity & Knowledge Graph Building', description: 'I establish your brand as a recognised entity in Google\'s Knowledge Graph, covering structured data, Wikipedia signals and third-party citation building.', position: 2 },
+      { name: 'GEO Content Strategy', description: 'Generative engines favour content that is authoritative, well-structured and directly answers user questions. I audit your existing content and identify gaps against competitor pages already being cited.', position: 3 },
+      { name: 'ChatGPT & Gemini Citation Analysis', description: 'I test how your brand and pages are represented across AI assistants and identify what changes would increase the likelihood of being cited in AI-generated responses.', position: 4 },
+    ],
+  },
+  'services/javascript-seo': {
+    name: 'JavaScript SEO Consultant',
+    description: 'Fixing SEO for React, Next.js and headless sites. I audit rendering issues, lazy loading and crawlability for JavaScript-heavy websites.',
+    offers: [
+      { name: 'JavaScript Rendering Audit', description: 'I compare the initial HTML with the fully rendered page to identify content, links and metadata that search engines cannot access from your JavaScript-rendered site.', position: 1 },
+      { name: 'React & Next.js SEO', description: 'I review your rendering strategy — SSR, SSG, ISR or CSR — and identify where the current approach is limiting crawlability or indexing performance.', position: 2 },
+      { name: 'Lazy Loading & Dynamic Content', description: 'If key content loads after a user interaction or scroll event, it may never be seen by search engine crawlers. I identify what is hidden and advise on the safest way to surface it.', position: 3 },
+      { name: 'Hydration & Server-Side Rendering Review', description: 'Hydration errors and SSR mismatches can cause content to disappear or render incorrectly in production. I identify where this is affecting search engine visibility.', position: 4 },
+    ],
+  },
+  'services/seo-migration': {
+    name: 'SEO-Safe Web Migration Consultant',
+    description: 'Planning a website migration? I make sure you do not lose rankings. Redirect mapping, pre and post-launch audits and monitoring included.',
+    offers: [
+      { name: 'Pre-Migration SEO Audit', description: 'Before the new site launches, I audit which existing URLs generate organic traffic, clicks and conversions, so nothing commercially important is lost in the move.', position: 1 },
+      { name: 'Redirect Mapping & Implementation Review', description: 'I build and validate a redirect map that covers every URL that matters, and check that the implementation on the new site is correct before and after launch.', position: 2 },
+      { name: 'Post-Migration Monitoring', description: 'After launch I monitor indexing, rankings and crawl errors to catch any issues before they compound, and prioritise fixes by their likely traffic impact.', position: 3 },
+      { name: 'CMS & Platform Change Support', description: 'Moving from WordPress to Webflow, Shopify to Magento or any other platform introduces SEO risks. I provide a checklist of requirements and review the implementation at each stage.', position: 4 },
+    ],
+  },
+  'services/headless-seo': {
+    name: 'Headless SEO Consultant',
+    description: 'SEO for Storyblok, Contentful and Sanity. I help teams build headless sites that Google can crawl and index properly.',
+    offers: [
+      { name: 'Headless Architecture SEO Review', description: 'I audit how your headless frontend renders content, handles metadata, generates sitemaps and manages canonical URLs — the areas where headless sites most commonly create SEO problems.', position: 1 },
+      { name: 'Storyblok, Contentful & Sanity SEO', description: 'I work directly with the CMS you use to review how content is structured, how metadata is managed and how the frontend framework is rendering pages for search engines.', position: 2 },
+      { name: 'Rendering & Crawlability for Headless Sites', description: 'Headless sites often rely on client-side rendering, which limits what search engines can access. I identify which pages are affected and advise on the most appropriate rendering strategy.', position: 3 },
+      { name: 'API-first CMS SEO Strategy', description: 'I help development teams build SEO requirements into the architecture from the start, covering metadata management, URL structure, sitemap generation and structured data implementation.', position: 4 },
+    ],
+  },
+  'services/seo-data-automation': {
+    name: 'SEO Data & Automation',
+    description: 'Custom SEO reporting, Python scripts and BigQuery dashboards. I automate analysis work so your team focuses on decisions, not data pulling.',
+    offers: [
+      { name: 'Custom SEO Dashboards & Reporting', description: 'I build dashboards that surface the metrics your team actually uses — connecting Google Search Console, GA4 and third-party data into one place, without the noise.', position: 1 },
+      { name: 'Python SEO Scripts & Automation', description: 'I write Python scripts to automate repetitive SEO tasks — log file analysis, bulk URL checking, redirect auditing, content extraction and more.', position: 2 },
+      { name: 'BigQuery & GA4 SEO Analysis', description: 'For large sites, I use BigQuery to run analyses that tools like Search Console cannot handle at scale — identifying indexing patterns, crawl behaviour and traffic trends across millions of URLs.', position: 3 },
+      { name: 'GSC Data Automation', description: 'I connect the Google Search Console API to automate data extraction, build custom reports and set up alerts for drops in impressions, clicks or average position.', position: 4 },
+    ],
+  },
+  'services/google-ads-consultant': {
+    name: 'Google Ads Consultant',
+    description: 'Freelance Google Ads consultant for budgets up to £10k/month. Campaign setup, audits, conversion tracking and monthly management without the agency overhead.',
+    offers: [
+      { name: 'Google Ads Campaign Setup', description: 'I build campaigns from scratch — keyword research, ad copy, audience targeting, bidding strategy and conversion tracking — structured to perform from day one.', position: 1 },
+      { name: 'Google Ads Audit', description: 'I review your existing account for wasted spend, structural problems, missing conversion tracking and missed opportunities, and deliver a prioritised list of changes.', position: 2 },
+      { name: 'Conversion Tracking Implementation', description: 'I set up and verify conversion tracking via Google Tag Manager, ensuring the data flowing into your account accurately reflects what matters to the business.', position: 3 },
+      { name: 'Monthly Google Ads Management', description: 'Ongoing campaign management covering bid adjustments, negative keyword maintenance, ad copy testing, audience refinement and monthly performance reporting.', position: 4 },
+    ],
+  },
+};
+
+const baseUrl = 'https://fravallec.com';
+const pageUrl = `${baseUrl}/${slug}`;
+const serviceData = serviceSchemaMap[slug];
+
+const schemaJson = serviceData ? JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': `${baseUrl}/#organization`,
+      'name': 'Fravallec',
+      'alternateName': 'Frank Digital Limited',
+      'url': baseUrl,
+      'logo': {
+        '@type': 'ImageObject',
+        '@id': `${baseUrl}/#logo`,
+        'url': `${baseUrl}/favicon.svg`,
+      },
+      'description': 'Francesco Vallecoccia is a freelance technical SEO and Google Ads consultant based in London, trading as Frank Digital Limited.',
+      'address': {
+        '@type': 'PostalAddress',
+        'addressLocality': 'London',
+        'addressCountry': 'GB',
+      },
+      'areaServed': [
+        { '@type': 'Country', 'name': 'United Kingdom' },
+        { '@type': 'City', 'name': 'London' },
+      ],
+      'founder': { '@id': `${baseUrl}/#person` },
+      'sameAs': ['https://twitter.com/fravallec', 'https://www.linkedin.com/in/vallecoccia/'],
+    },
+    {
+      '@type': 'Person',
+      '@id': `${baseUrl}/#person`,
+      'name': 'Francesco Vallecoccia',
+      'jobTitle': 'Technical SEO Consultant',
+      'url': baseUrl,
+      'worksFor': { '@id': `${baseUrl}/#organization` },
+      'knowsAbout': ['Technical SEO', 'JavaScript SEO', 'Headless SEO', 'SEO migrations', 'GEO / AI SEO', 'SEO data and automation', 'Google Ads'],
+      'sameAs': ['https://twitter.com/fravallec', 'https://www.linkedin.com/in/vallecoccia/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${baseUrl}/#website`,
+      'url': baseUrl,
+      'name': 'Fravallec',
+      'publisher': { '@id': `${baseUrl}/#organization` },
+      'inLanguage': 'en-GB',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}/#breadcrumb`,
+      'itemListElement': [
+        { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${baseUrl}/` },
+        { '@type': 'ListItem', 'position': 2, 'name': serviceData.name, 'item': pageUrl },
+      ],
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}/#webpage`,
+      'url': pageUrl,
+      'name': pageTitle,
+      'description': pageDescription,
+      'isPartOf': { '@id': `${baseUrl}/#website` },
+      'about': { '@id': `${baseUrl}/#organization` },
+      'inLanguage': 'en-GB',
+      'breadcrumb': { '@id': `${pageUrl}/#breadcrumb` },
+      'mainEntity': { '@id': `${pageUrl}/#service` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}/#service`,
+      'name': serviceData.name,
+      'serviceType': serviceData.name,
+      'description': serviceData.description,
+      'url': pageUrl,
+      'provider': { '@id': `${baseUrl}/#organization` },
+      'areaServed': { '@type': 'Country', 'name': 'United Kingdom' },
+      'hasOfferCatalog': {
+        '@type': 'OfferCatalog',
+        '@id': `${pageUrl}/#catalog`,
+        'name': serviceData.name,
+        'itemListElement': serviceData.offers.map((offer) => ({
+          '@type': 'Offer',
+          'itemOffered': {
+            '@type': 'Service',
+            'name': offer.name,
+            'serviceType': offer.name,
+            'description': offer.description,
+            'provider': { '@id': `${baseUrl}/#organization` },
+            'url': `${pageUrl}/#${offer.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+          },
+          'availability': 'https://schema.org/InStock',
+          'position': offer.position,
+        })),
+      },
+    },
+  ],
+}) : null;
 ---
 <Layout title={pageTitle} description={pageDescription || undefined}>
+  {schemaJson && (
+    <Fragment slot="head">
+      <script type="application/ld+json" set:html={schemaJson} />
+    </Fragment>
+  )}
   <StoryblokComponent blok={content} />
 </Layout>
