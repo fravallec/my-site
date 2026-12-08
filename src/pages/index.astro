@@ -19,23 +19,73 @@ const story = data.story;
     <script type="application/ld+json" is:inline>{`
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "@id": "https://fravallec.com/#organization",
-        "name": "Fravallec",
-        "alternateName": "Frank Digital Limited",
-        "url": "https://fravallec.com",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://fravallec.com/favicon.svg"
-        },
-        "description": "Francesco Vallecoccia is a freelance technical SEO and Google Ads consultant based in London, trading as Frank Digital Limited.",
-        "foundingLocation": {
-          "@type": "Place",
-          "name": "London, United Kingdom"
-        },
-        "areaServed": "GB",
-        "sameAs": [
-          "https://twitter.com/fravallec"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://fravallec.com/#organization",
+            "name": "Fravallec",
+            "alternateName": "Frank Digital Limited",
+            "url": "https://fravallec.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://fravallec.com/favicon.svg"
+            },
+            "description": "Francesco Vallecoccia is a freelance technical SEO and Google Ads consultant based in London, trading as Frank Digital Limited.",
+            "foundingLocation": {
+              "@type": "Place",
+              "name": "London, United Kingdom"
+            },
+            "areaServed": "GB",
+            "sameAs": [
+              "https://twitter.com/fravallec"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://fravallec.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is technical SEO?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Technical SEO is the process of optimising a website's infrastructure so search engines can crawl, index, and rank it effectively. This covers site speed, mobile-friendliness, structured data, Core Web Vitals, JavaScript rendering, and more — the foundations that determine whether your content gets found."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How long does it take to see results from SEO?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Most businesses start to see meaningful improvements within 3–6 months, though this depends on the site's current state, competition, and scope of work. Technical fixes — particularly around crawling and indexing issues — can have a faster impact once resolved."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do you work with businesses outside London?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Most of my work is remote, so I work with businesses across the UK and internationally. Location is never a barrier."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between a technical SEO consultant and an SEO agency?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A freelance consultant gives you direct access to senior expertise without the overhead of an agency. You work with me personally — there is no account manager passing work to a junior team. This means faster communication, greater transparency, and better value for the same level of output."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a technical SEO consultant cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rates depend on the scope and complexity of the work. I offer both project-based and retainer arrangements. Get in touch and I will put together a quote tailored to your needs."
+                }
+              }
+            ]
+          }
         ]
       }
     `}</script>
