@@ -69,6 +69,16 @@ interface ServiceSchemaData {
   offers: ServiceOffer[];
 }
 const serviceSchemaMap: Record<string, ServiceSchemaData> = {
+  'industries/ecommerce': {
+    name: 'Ecommerce SEO Consultant',
+    description: 'Freelance ecommerce SEO consultant in London. I fix category architecture, product schema and faceted navigation for UK online retailers.',
+    offers: [
+      { name: 'Category Architecture', description: 'Which pages rank for what, how authority moves through the site, and which buying intent each URL serves.', position: 1 },
+      { name: 'Product Schema and Feed-to-Page Parity', description: 'Accurate Product and Offer markup that matches Merchant Center feed attributes and visible product page content.', position: 2 },
+      { name: 'Faceted Navigation', description: 'Fixing crawl traps, parameter handling and canonicalisation logic so filters stop generating indexable URL waste.', position: 3 },
+      { name: 'Decision-Hub Content', description: 'Buying guides and comparison pages that AI engines cite for evaluative shopping queries.', position: 4 },
+    ],
+  },
   'services/technical-seo': {
     name: 'Technical SEO Consultant',
     description: 'Freelance technical SEO consultant in London. I audit and fix crawlability, structured data, page speed and indexing issues.',

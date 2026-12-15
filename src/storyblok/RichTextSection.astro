@@ -1,0 +1,46 @@
+---
+import { storyblokEditable, renderRichText } from '@storyblok/astro';
+
+interface Props { blok: any; }
+const { blok } = Astro.props;
+
+const html = blok.content ? renderRichText(blok.content) : '';
+---
+
+<section {...storyblokEditable(blok)} class="rich-text">
+  <div class="rich-text__container" set:html={html} />
+</section>
+
+<style>
+  .rich-text { padding: 72px 20px; }
+  .rich-text__container {
+    max-width: 800px;
+    margin: 0 auto;
+    color: rgb(37,49,64);
+    font-size: 1.05rem;
+    line-height: 1.75;
+  }
+  .rich-text__container :global(h2) {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 48px 0 16px;
+  }
+  .rich-text__container :global(h2:first-child) { margin-top: 0; }
+  .rich-text__container :global(h3) {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 32px 0 12px;
+  }
+  .rich-text__container :global(p) { margin: 0 0 18px; }
+  .rich-text__container :global(ul),
+  .rich-text__container :global(ol) { margin: 0 0 18px; padding-left: 1.4em; }
+  .rich-text__container :global(li) { margin-bottom: 8px; }
+  .rich-text__container :global(a) {
+    color: rgb(37,49,64);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+  }
+  .rich-text__container :global(a:hover) { opacity: 0.75; }
+</style>

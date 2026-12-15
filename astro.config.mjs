@@ -36,6 +36,7 @@ export default defineConfig({
         process_section: 'storyblok/ProcessSection',
         process_step: 'storyblok/ProcessStep',
         cms_section: 'storyblok/CmsSection',
+        rich_text_section: 'storyblok/RichTextSection',
       },
     }),
   ],
