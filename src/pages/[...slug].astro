@@ -50,6 +50,10 @@ const seoMap: Record<string, { title: string; description: string }> = {
     title: 'Ecommerce SEO Consultant | Fravallec',
     description: 'Freelance ecommerce SEO consultant in London. I fix category architecture, product schema and faceted navigation for UK online retailers.',
   },
+  'industries/saas': {
+    title: 'SaaS SEO Consultant | Fravallec',
+    description: 'Freelance SaaS SEO consultant in London. Content strategy, topical authority and technical audits for B2B software companies. Get in touch.',
+  },
 };
 
 const pageSeo = seoMap[slug];
@@ -69,6 +73,16 @@ interface ServiceSchemaData {
   offers: ServiceOffer[];
 }
 const serviceSchemaMap: Record<string, ServiceSchemaData> = {
+  'industries/saas': {
+    name: 'SaaS SEO Consultant',
+    description: 'Freelance SaaS SEO consultant in London. Content strategy, topical authority and technical audits for B2B software companies.',
+    offers: [
+      { name: 'Content Strategy Built Around the Product', description: 'Pages for the searches that lead to a trial or a demo: problems, use cases, competitor comparisons and integrations.', position: 1 },
+      { name: 'Topical Authority', description: 'Mapping the product to the topics buyers care about and covering each one properly, so Google sees the site as an authority on the category.', position: 2 },
+      { name: 'Technical SEO Audits', description: 'JavaScript-rendered feature and pricing pages, docs and help centres competing with product pages, and indexed app or staging subdomains.', position: 3 },
+      { name: 'AI Search Visibility', description: 'The content and structure a SaaS product needs to be cited when buyers ask ChatGPT or Google AI Overviews which tools to consider.', position: 4 },
+    ],
+  },
   'industries/ecommerce': {
     name: 'Ecommerce SEO Consultant',
     description: 'Freelance ecommerce SEO consultant in London. I fix category architecture, product schema and faceted navigation for UK online retailers.',
